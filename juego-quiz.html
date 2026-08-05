@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PAPOIS BUBBLE | Quiz animal</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .quiz-page {
+      min-height: 75vh;
+      padding: 60px 20px;
+      background-color: #f8f2ff;
+      text-align: center;
+    }
+
+    .quiz-page h1 {
+      color: #8d4cc9;
+      font-size: 42px;
+    }
+
+    .quiz-container {
+      max-width: 720px;
+      margin: 30px auto;
+      padding: 35px;
+      border-radius: 28px;
+      background: white;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+
+    .progress-text {
+      color: #8d4cc9;
+      font-weight: bold;
+    }
+
+    .progress-bar {
+      height: 12px;
+      margin: 10px 0 25px;
+      overflow: hidden;
+      border-radius: 20px;
+      background-color: #e7ddf0;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: 20px;
+      background-color: #8d4cc9;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-question {
+      min-height: 70px;
+      color: #333;
+      font-size: 23px;
+      line-height: 1.45;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .quiz-option {
+      padding: 15px;
+      border: 2px solid #ded0ec;
+      border-radius: 15px;
+      background: white;
+      color: #333;
+      cursor: pointer;
+      text-align: left;
+      font-size: 16px;
+    }
+
+    .quiz-option:hover {
+      border-color: #8d4cc9;
+      background-color: #f8f2ff;
+    }
+
+    .quiz-feedback {
+      min-height: 28px;
+      margin-top: 20px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .quiz-next,
+    .back-button {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .quiz-next {
+      display: none;
+      width: 100%;
+      background-color: #8d4cc9;
+    }
+
+    .back-button {
+      background-color: #3a8dde;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">PAPOIS BUBBLE</div>
+
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="productos.html">Productos</a>
+    <a href="aprende.html">Aprende</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
+</header>
+
+<main class="quiz-page">
+
+  <h1>Quiz PAPOIS</h1>
+
+  <p>
+    Responde las preguntas y demuestra cuánto sabes de los animales.
+  </p>
+
+  <section class="quiz-container">
+
+    <div class="progress-text" id="progressText"></div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <h2 class="quiz-question" id="quizQuestion"></h2>
+
+    <div class="quiz-options" id="quizOptions"></div>
+
+    <p class="quiz-feedback" id="quizFeedback"></p>
+
+    <button class="quiz-next" type="button" id="quizNext">
+      Siguiente
+    </button>
+
+  </section>
+
+  <a href="aprende.html" class="back-button">
+    Regresar a Aprende
+  </a>
+
+</main>
+
+<footer>
+  <p>© 2026 PAPOIS BUBBLE | Todos los derechos reservados</p>
+</footer>
+
+<script>
+  const quizQuestions = [
+    {
+      question: "¿Cuál de estos animales es un marsupial?",
+      options: ["Rana", "Koala", "Abeja", "Búho"],
+      answer: "Koala"
+    },
+    {
+      question: "¿Qué animal ayuda a polinizar las plantas?",
+      options: ["Serpiente", "Zorro", "Abeja", "Mono"],
+      answer: "Abeja"
+    },
+    {
+      question: "¿Cómo comienza su vida una rana?",
+      options: ["Como renacuajo", "Como oruga", "Como polluelo", "Como larva de abeja"],
+      answer: "Como renacuajo"
+    },
+    {
+      question: "¿Qué animal puede volar casi sin hacer ruido?",
+      options: ["Mariposa", "Abeja", "Búho", "Rana"],
+      answer: "Búho"
+    },
+    {
+      question: "¿Qué animal pasa por una metamorfosis?",
+      options: ["Zorro", "Mariposa", "Koala", "Mono"],
+      answer: "Mariposa"
+    },
+    {
+      question: "¿Cuál de estos animales no tiene patas?",
+      options: ["Serpiente", "Mono", "Koala", "Zorro"],
+      answer: "Serpiente"
+    }
+  ];
+
+  const progressText = document.getElementById("progressText");
+  const progressFill = document.getElementById("progressFill");
+  const quizQuestion = document.getElementById("quizQuestion");
+  const quizOptions = document.getElementById("quizOptions");
+  const quizFeedback = document.getElementById("quizFeedback");
+  const quizNext = document.getElementById("quizNext");
+
+  let currentQuizQuestion = 0;
+  let quizScore = 0;
+  let quizAnswered = false;
+
+  function loadQuizQuestion() {
+    quizAnswered = false;
+
+    const current = quizQuestions[currentQuizQuestion];
+
+    progressText.textContent =
+      `Pregunta ${currentQuizQuestion + 1} de ${quizQuestions.length}`;
+
+    const progress =
+      ((currentQuizQuestion + 1) / quizQuestions.length) * 100;
+
+    progressFill.style.width = `${progress}%`;
+
+    quizQuestion.textContent = current.question;
+    quizOptions.innerHTML = "";
+    quizFeedback.textContent = "";
+    quizNext.style.display = "none";
+
+    current.options.forEach((option) => {
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.className = "quiz-option";
+      button.textContent = option;
+
+      button.addEventListener("click", () => {
+        selectQuizAnswer(option);
+      });
+
+      quizOptions.appendChild(button);
+    });
+  }
+
+  function selectQuizAnswer(selectedOption) {
+    if (quizAnswered) {
+      return;
+    }
+
+    quizAnswered = true;
+
+    const current = quizQuestions[currentQuizQuestion];
+
+    if (selectedOption === current.answer) {
+      quizScore += 1;
+      quizFeedback.textContent = "¡Respuesta correcta!";
+      quizFeedback.style.color = "#218838";
+    } else {
+      quizFeedback.textContent =
+        `Respuesta incorrecta. La correcta es: ${current.answer}.`;
+
+      quizFeedback.style.color = "#c62828";
+    }
+
+    document.querySelectorAll(".quiz-option").forEach((button) => {
+      button.disabled = true;
+    });
+
+    quizNext.style.display = "block";
+
+    if (currentQuizQuestion === quizQuestions.length - 1) {
+      quizNext.textContent = "Ver resultado";
+    }
+  }
+
+  quizNext.addEventListener("click", () => {
+    currentQuizQuestion += 1;
+
+    if (currentQuizQuestion < quizQuestions.length) {
+      loadQuizQuestion();
+      return;
+    }
+
+    progressText.textContent = "Quiz completado";
+    progressFill.style.width = "100%";
+
+    quizQuestion.textContent =
+      `Obtuviste ${quizScore} de ${quizQuestions.length} respuestas correctas.`;
+
+    quizOptions.innerHTML = "";
+
+    quizFeedback.textContent =
+      quizScore >= 5
+        ? "¡Excelente! Conoces muy bien a nuestros animalitos."
+        : "Buen intento. Puedes regresar a Aprende y conocer más datos.";
+
+    quizNext.textContent = "Volver a jugar";
+    quizNext.style.display = "block";
+
+    quizNext.addEventListener(
+      "click",
+      () => location.reload(),
+      { once: true }
+    );
+  });
+
+  loadQuizQuestion();
+</script>
+
+</body>
+</html>
