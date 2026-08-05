@@ -2,11 +2,135 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
 
   <title>PAPOIS BUBBLE | Productos</title>
 
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Selección del paquete de dos jabones */
+
+    .pack-card {
+      position: relative;
+    }
+
+    .pack-selector {
+      display: none;
+      width: 100%;
+      margin-top: 18px;
+      padding: 18px;
+      border: 2px solid #3a8dde;
+      border-radius: 18px;
+      background-color: #ffffff;
+      text-align: left;
+      box-sizing: border-box;
+    }
+
+    .pack-selector.is-open {
+      display: block;
+    }
+
+    .pack-selector h4 {
+      margin: 0 0 6px;
+      color: #3a8dde;
+      font-size: 18px;
+    }
+
+    .pack-instructions {
+      margin: 0 0 14px;
+      color: #555555;
+      font-size: 14px;
+    }
+
+    .pack-counter {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 6px 12px;
+      border-radius: 30px;
+      background-color: #eaf4ff;
+      color: #2369a8;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .pack-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .pack-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px;
+      border: 1px solid #dddddd;
+      border-radius: 12px;
+      background-color: #ffffff;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .pack-option:hover {
+      border-color: #3a8dde;
+      background-color: #f2f8ff;
+    }
+
+    .pack-option.selected {
+      border-color: #3a8dde;
+      background-color: #eaf4ff;
+    }
+
+    .pack-option input {
+      width: 18px;
+      height: 18px;
+      accent-color: #3a8dde;
+      cursor: pointer;
+    }
+
+    .pack-option span {
+      color: #333333;
+      font-size: 14px;
+    }
+
+    .pack-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .pack-actions .btn {
+      flex: 1;
+    }
+
+    .pack-error {
+      min-height: 20px;
+      margin: 10px 0 0;
+      color: #c62828;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    @media (max-width: 600px) {
+      .pack-options {
+        grid-template-columns: 1fr;
+      }
+
+      .pack-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -28,33 +152,50 @@
       id="openCartButton"
       aria-label="Abrir carrito"
     >
-      <span class="nav-cart-icon" aria-hidden="true">🛒</span>
-      <span class="nav-cart-count" id="cartCount">0</span>
+      <span
+        class="nav-cart-icon"
+        aria-hidden="true"
+      >
+        🛒
+      </span>
+
+      <span
+        class="nav-cart-count"
+        id="cartCount"
+      >
+        0
+      </span>
     </button>
   </nav>
 </header>
 
 <main>
+
   <section class="section">
 
     <h1>Nuestros jabones</h1>
 
     <p>
-      Jabones infantiles con forma de animalitos que convierten la hora
-      del baño en una experiencia llena de diversión y aprendizaje.
+      Jabones infantiles con forma de animalitos que convierten
+      la hora del baño en una experiencia llena de diversión,
+      cuidado y aprendizaje.
     </p>
 
     <div class="cards">
 
       <!-- Jabón Rana -->
+
       <article class="card">
+
         <img
           src="assets/soap-rana.png"
           alt="Jabón infantil con forma de rana"
         >
 
         <h3>Jabón Rana</h3>
+
         <p>La saltarina del agua</p>
+
         <p class="precio">$70</p>
 
         <button
@@ -65,17 +206,23 @@
         >
           Agregar al carrito
         </button>
+
       </article>
 
+
       <!-- Jabón Zorro -->
+
       <article class="card">
+
         <img
           src="assets/soap-zorro.png"
           alt="Jabón infantil con forma de zorro"
         >
 
         <h3>Jabón Zorro</h3>
+
         <p>El maestro del sigilo</p>
+
         <p class="precio">$70</p>
 
         <button
@@ -86,17 +233,23 @@
         >
           Agregar al carrito
         </button>
+
       </article>
 
+
       <!-- Jabón Koala -->
+
       <article class="card">
+
         <img
           src="assets/soap-koala.png"
           alt="Jabón infantil con forma de koala"
         >
 
         <h3>Jabón Koala</h3>
+
         <p>El dormilón del bosque</p>
+
         <p class="precio">$70</p>
 
         <button
@@ -107,17 +260,23 @@
         >
           Agregar al carrito
         </button>
+
       </article>
 
+
       <!-- Jabón Búho -->
+
       <article class="card">
+
         <img
           src="assets/soap-buho.png"
           alt="Jabón infantil con forma de búho"
         >
 
         <h3>Jabón Búho</h3>
+
         <p>El vigilante nocturno</p>
+
         <p class="precio">$70</p>
 
         <button
@@ -128,17 +287,23 @@
         >
           Agregar al carrito
         </button>
+
       </article>
 
+
       <!-- Jabón Mono -->
+
       <article class="card">
+
         <img
           src="assets/soap-mono.png"
           alt="Jabón infantil con forma de mono"
         >
 
         <h3>Jabón Mono</h3>
+
         <p>El acróbata de la selva</p>
+
         <p class="precio">$70</p>
 
         <button
@@ -149,17 +314,23 @@
         >
           Agregar al carrito
         </button>
+
       </article>
 
+
       <!-- Jabón Mariposa -->
+
       <article class="card">
+
         <img
           src="assets/soap-mariposa.png"
           alt="Jabón infantil con forma de mariposa"
         >
 
         <h3>Jabón Mariposa</h3>
+
         <p>La reina de la transformación</p>
+
         <p class="precio">$70</p>
 
         <button
@@ -170,17 +341,23 @@
         >
           Agregar al carrito
         </button>
+
       </article>
 
+
       <!-- Jabón Serpiente -->
+
       <article class="card">
+
         <img
           src="assets/soap-serpiente.png"
           alt="Jabón infantil con forma de serpiente"
         >
 
         <h3>Jabón Serpiente</h3>
+
         <p>La experta en deslizarse</p>
+
         <p class="precio">$70</p>
 
         <button
@@ -191,17 +368,23 @@
         >
           Agregar al carrito
         </button>
+
       </article>
 
+
       <!-- Jabón Abeja -->
+
       <article class="card">
+
         <img
           src="assets/soap-abeja.png"
           alt="Jabón infantil con forma de abeja"
         >
 
         <h3>Jabón Abeja</h3>
+
         <p>La guardiana de las flores</p>
+
         <p class="precio">$70</p>
 
         <button
@@ -212,16 +395,179 @@
         >
           Agregar al carrito
         </button>
+
+      </article>
+
+
+      <!-- Paquete de dos jabones -->
+
+      <article class="card pack-card">
+
+        <img
+          src="assets/soap-pack.png"
+          alt="Paquete de dos jabones PAPOIS BUBBLE"
+        >
+
+        <h3>Paquete PAPOIS BUBBLE</h3>
+
+        <p>Escoge dos jabones diferentes o iguales</p>
+
+        <p class="precio">$120</p>
+
+        <button
+          class="btn btn-primary"
+          type="button"
+          id="openPackSelector"
+          aria-expanded="false"
+          aria-controls="packSelector"
+        >
+          Elegir jabones
+        </button>
+
+        <div
+          class="pack-selector"
+          id="packSelector"
+        >
+
+          <h4>Escoge tus dos jabones</h4>
+
+          <p class="pack-instructions">
+            Selecciona únicamente dos opciones.
+          </p>
+
+          <div
+            class="pack-counter"
+            id="packCounter"
+          >
+            0 de 2 seleccionados
+          </div>
+
+          <div class="pack-options">
+
+            <label class="pack-option">
+              <input
+                type="checkbox"
+                name="packSoap"
+                value="Rana"
+              >
+              <span>Rana</span>
+            </label>
+
+            <label class="pack-option">
+              <input
+                type="checkbox"
+                name="packSoap"
+                value="Zorro"
+              >
+              <span>Zorro</span>
+            </label>
+
+            <label class="pack-option">
+              <input
+                type="checkbox"
+                name="packSoap"
+                value="Koala"
+              >
+              <span>Koala</span>
+            </label>
+
+            <label class="pack-option">
+              <input
+                type="checkbox"
+                name="packSoap"
+                value="Búho"
+              >
+              <span>Búho</span>
+            </label>
+
+            <label class="pack-option">
+              <input
+                type="checkbox"
+                name="packSoap"
+                value="Mono"
+              >
+              <span>Mono</span>
+            </label>
+
+            <label class="pack-option">
+              <input
+                type="checkbox"
+                name="packSoap"
+                value="Mariposa"
+              >
+              <span>Mariposa</span>
+            </label>
+
+            <label class="pack-option">
+              <input
+                type="checkbox"
+                name="packSoap"
+                value="Serpiente"
+              >
+              <span>Serpiente</span>
+            </label>
+
+            <label class="pack-option">
+              <input
+                type="checkbox"
+                name="packSoap"
+                value="Abeja"
+              >
+              <span>Abeja</span>
+            </label>
+
+          </div>
+
+          <div class="pack-actions">
+
+            <button
+              class="btn btn-secondary"
+              type="button"
+              id="cancelPackButton"
+            >
+              Cancelar
+            </button>
+
+            <button
+              class="btn btn-primary"
+              type="button"
+              id="addPackButton"
+              disabled
+            >
+              Agregar paquete
+            </button>
+
+          </div>
+
+          <p
+            class="pack-error"
+            id="packError"
+            aria-live="polite"
+          ></p>
+
+        </div>
+
       </article>
 
     </div>
+
   </section>
+
 </main>
 
-<!-- Carrito -->
-<div class="cart-modal" id="cartModal" aria-hidden="true">
 
-  <div class="cart-backdrop" data-close-cart></div>
+<!-- Carrito de compra -->
+
+<div
+  class="cart-modal"
+  id="cartModal"
+  aria-hidden="true"
+>
+
+  <div
+    class="cart-backdrop"
+    data-close-cart
+  ></div>
 
   <div
     class="cart-dialog"
@@ -239,29 +585,45 @@
       ×
     </button>
 
-    <div class="purchase-badge">Tu carrito</div>
+    <div class="purchase-badge">
+      Tu carrito
+    </div>
 
-    <h2 id="cartTitle">Carrito de compra</h2>
+    <h2 id="cartTitle">
+      Carrito de compra
+    </h2>
 
     <p class="purchase-copy">
       Revisa tus productos y finaliza la compra cuando estés listo.
     </p>
 
-    <div class="cart-items" id="cartItems"></div>
+    <div
+      class="cart-items"
+      id="cartItems"
+    ></div>
 
     <div class="cart-summary">
+
       <div>
         <span>Artículos</span>
-        <strong id="cartItemsCount">0</strong>
+
+        <strong id="cartItemsCount">
+          0
+        </strong>
       </div>
 
       <div>
         <span>Total</span>
-        <strong id="cartTotal">$0</strong>
+
+        <strong id="cartTotal">
+          $0
+        </strong>
       </div>
+
     </div>
 
     <div class="purchase-actions">
+
       <button
         class="btn btn-secondary"
         type="button"
@@ -277,37 +639,84 @@
       >
         Finalizar compra
       </button>
+
     </div>
 
-    <div
-      class="purchase-status"
-      id="cartStatus"
-      aria-live="polite"
-    ></div>
-
   </div>
+
 </div>
 
+
 <footer>
-  <p>© 2026 PAPOIS BUBBLE | Todos los derechos reservados</p>
+  <p>
+    © 2026 PAPOIS BUBBLE | Todos los derechos reservados
+  </p>
 </footer>
+
 
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-<script>
-  const cartModal = document.getElementById("cartModal");
-  const cartItemsContainer = document.getElementById("cartItems");
-  const cartCount = document.getElementById("cartCount");
-  const cartItemsCount = document.getElementById("cartItemsCount");
-  const cartTotal = document.getElementById("cartTotal");
-  const cartStatus = document.getElementById("cartStatus");
-  const checkoutButton = document.getElementById("checkoutButton");
-  const openCartButton = document.getElementById("openCartButton");
 
-  const addButtons = document.querySelectorAll(".product-add");
-  const closeCartButtons = document.querySelectorAll("[data-close-cart]");
+<script>
+  /* Elementos del carrito */
+
+  const cartModal = document.getElementById("cartModal");
+
+  const cartItemsContainer =
+    document.getElementById("cartItems");
+
+  const cartCount =
+    document.getElementById("cartCount");
+
+  const cartItemsCount =
+    document.getElementById("cartItemsCount");
+
+  const cartTotal =
+    document.getElementById("cartTotal");
+
+  const checkoutButton =
+    document.getElementById("checkoutButton");
+
+  const openCartButton =
+    document.getElementById("openCartButton");
+
+  const addButtons =
+    document.querySelectorAll(".product-add");
+
+  const closeCartButtons =
+    document.querySelectorAll("[data-close-cart]");
+
+
+  /* Elementos del paquete */
+
+  const openPackSelector =
+    document.getElementById("openPackSelector");
+
+  const packSelector =
+    document.getElementById("packSelector");
+
+  const packCheckboxes =
+    document.querySelectorAll(
+      'input[name="packSoap"]'
+    );
+
+  const packCounter =
+    document.getElementById("packCounter");
+
+  const packError =
+    document.getElementById("packError");
+
+  const addPackButton =
+    document.getElementById("addPackButton");
+
+  const cancelPackButton =
+    document.getElementById("cancelPackButton");
+
+
+  /* Carrito */
 
   const cart = [];
+
 
   function formatCurrency(value) {
     return value.toLocaleString("es-MX", {
@@ -317,32 +726,52 @@
     });
   }
 
+
   function openCart() {
     cartModal.classList.add("is-open");
-    cartModal.setAttribute("aria-hidden", "false");
+
+    cartModal.setAttribute(
+      "aria-hidden",
+      "false"
+    );
   }
+
 
   function closeCart() {
     cartModal.classList.remove("is-open");
-    cartModal.setAttribute("aria-hidden", "true");
+
+    cartModal.setAttribute(
+      "aria-hidden",
+      "true"
+    );
   }
+
 
   function renderCart() {
     const itemCount = cart.reduce(
-      (total, item) => total + item.quantity,
+      (total, item) =>
+        total + item.quantity,
       0
     );
 
     const total = cart.reduce(
-      (sum, item) => sum + item.price * item.quantity,
+      (sum, item) =>
+        sum + item.price * item.quantity,
       0
     );
 
     cartCount.textContent = itemCount;
-    cartItemsCount.textContent = itemCount;
-    cartTotal.textContent = formatCurrency(total);
 
-    openCartButton.classList.toggle("has-items", itemCount > 0);
+    cartItemsCount.textContent = itemCount;
+
+    cartTotal.textContent =
+      formatCurrency(total);
+
+    openCartButton.classList.toggle(
+      "has-items",
+      itemCount > 0
+    );
+
 
     if (cart.length === 0) {
       cartItemsContainer.innerHTML = `
@@ -350,56 +779,102 @@
           Todavía no agregaste productos.
         </div>
       `;
+
       return;
     }
 
-    cartItemsContainer.innerHTML = cart.map((item, index) => `
-      <div class="cart-item">
 
-        <div>
-          <strong>${item.name}</strong>
-          <p>${formatCurrency(item.price)} cada uno</p>
-        </div>
+    cartItemsContainer.innerHTML = cart
+      .map((item, index) => {
 
-        <div class="cart-item-controls">
+        const description = item.description
+          ? `<p>${item.description}</p>`
+          : "";
 
-          <button
-            type="button"
-            class="cart-step"
-            data-decrease="${index}"
-            aria-label="Disminuir cantidad"
-          >
-            −
-          </button>
+        return `
+          <div class="cart-item">
 
-          <span>${item.quantity}</span>
+            <div>
+              <strong>${item.name}</strong>
 
-          <button
-            type="button"
-            class="cart-step"
-            data-increase="${index}"
-            aria-label="Aumentar cantidad"
-          >
-            +
-          </button>
+              ${description}
 
-          <button
-            type="button"
-            class="cart-remove"
-            data-remove="${index}"
-          >
-            Quitar
-          </button>
+              <p>
+                ${formatCurrency(item.price)}
+                cada uno
+              </p>
+            </div>
 
-        </div>
-      </div>
-    `).join("");
+            <div class="cart-item-controls">
+
+              <button
+                type="button"
+                class="cart-step"
+                data-decrease="${index}"
+                aria-label="Disminuir cantidad"
+              >
+                −
+              </button>
+
+              <span>${item.quantity}</span>
+
+              <button
+                type="button"
+                class="cart-step"
+                data-increase="${index}"
+                aria-label="Aumentar cantidad"
+              >
+                +
+              </button>
+
+              <button
+                type="button"
+                class="cart-remove"
+                data-remove="${index}"
+              >
+                Quitar
+              </button>
+
+            </div>
+
+          </div>
+        `;
+      })
+      .join("");
   }
 
-  function addToCart(name, price) {
+
+  function showAddedMessage(productName) {
+    Swal.fire({
+      title: "Agregado al carrito",
+      text: `${productName} se agregó correctamente.`,
+      icon: "success",
+      confirmButtonText: "Ver carrito",
+      showCancelButton: true,
+      cancelButtonText: "Seguir comprando",
+      reverseButtons: true
+    }).then((result) => {
+
+      if (result.isConfirmed) {
+        openCart();
+      }
+
+    });
+  }
+
+
+  function addToCart(
+    name,
+    price,
+    description = ""
+  ) {
+
     const existingItem = cart.find(
-      item => item.name === name
+      (item) =>
+        item.name === name &&
+        item.description === description
     );
+
 
     if (existingItem) {
       existingItem.quantity += 1;
@@ -407,118 +882,387 @@
       cart.push({
         name: name,
         price: price,
-        quantity: 1
+        quantity: 1,
+        description: description
       });
     }
 
-    cartStatus.textContent = `${name} agregado al carrito.`;
 
     renderCart();
-    openCart();
+
+    showAddedMessage(name);
   }
 
-  addButtons.forEach(button => {
+
+  /* Agregar jabones individuales */
+
+  addButtons.forEach((button) => {
+
     button.addEventListener("click", () => {
-      const productName = button.dataset.product;
-      const productPrice = Number(button.dataset.price);
 
-      addToCart(productName, productPrice);
+      const productName =
+        button.dataset.product;
+
+      const productPrice =
+        Number(button.dataset.price);
+
+      addToCart(
+        productName,
+        productPrice
+      );
+
     });
+
   });
 
-  openCartButton.addEventListener("click", openCart);
 
-  closeCartButtons.forEach(button => {
-    button.addEventListener("click", closeCart);
+  /* Abrir y cerrar carrito */
+
+  openCartButton.addEventListener(
+    "click",
+    openCart
+  );
+
+
+  closeCartButtons.forEach((button) => {
+
+    button.addEventListener(
+      "click",
+      closeCart
+    );
+
   });
 
-  cartItemsContainer.addEventListener("click", event => {
-    const increaseIndex = event.target.dataset.increase;
-    const decreaseIndex = event.target.dataset.decrease;
-    const removeIndex = event.target.dataset.remove;
 
-    if (increaseIndex !== undefined) {
-      cart[Number(increaseIndex)].quantity += 1;
-      renderCart();
-    }
+  /* Controles del carrito */
 
-    if (decreaseIndex !== undefined) {
-      const index = Number(decreaseIndex);
-      const item = cart[index];
+  cartItemsContainer.addEventListener(
+    "click",
+    (event) => {
 
-      item.quantity -= 1;
+      const increaseIndex =
+        event.target.dataset.increase;
 
-      if (item.quantity <= 0) {
-        cart.splice(index, 1);
+      const decreaseIndex =
+        event.target.dataset.decrease;
+
+      const removeIndex =
+        event.target.dataset.remove;
+
+
+      if (increaseIndex !== undefined) {
+
+        cart[
+          Number(increaseIndex)
+        ].quantity += 1;
+
+        renderCart();
       }
 
-      renderCart();
+
+      if (decreaseIndex !== undefined) {
+
+        const index =
+          Number(decreaseIndex);
+
+        const item = cart[index];
+
+        item.quantity -= 1;
+
+
+        if (item.quantity <= 0) {
+          cart.splice(index, 1);
+        }
+
+        renderCart();
+      }
+
+
+      if (removeIndex !== undefined) {
+
+        cart.splice(
+          Number(removeIndex),
+          1
+        );
+
+        renderCart();
+      }
+
+    }
+  );
+
+
+  /* Abrir selector del paquete */
+
+  openPackSelector.addEventListener(
+    "click",
+    () => {
+
+      const isOpen =
+        packSelector.classList.toggle(
+          "is-open"
+        );
+
+      openPackSelector.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
+
+      openPackSelector.textContent =
+        isOpen
+          ? "Cerrar selección"
+          : "Elegir jabones";
+
+    }
+  );
+
+
+  function getSelectedPackSoaps() {
+    return Array.from(packCheckboxes)
+      .filter((checkbox) =>
+        checkbox.checked
+      )
+      .map((checkbox) =>
+        checkbox.value
+      );
+  }
+
+
+  function updatePackSelection() {
+
+    const selectedSoaps =
+      getSelectedPackSoaps();
+
+    const selectedCount =
+      selectedSoaps.length;
+
+
+    packCounter.textContent =
+      `${selectedCount} de 2 seleccionados`;
+
+
+    addPackButton.disabled =
+      selectedCount !== 2;
+
+
+    packCheckboxes.forEach(
+      (checkbox) => {
+
+        const option =
+          checkbox.closest(
+            ".pack-option"
+          );
+
+        option.classList.toggle(
+          "selected",
+          checkbox.checked
+        );
+
+
+        if (
+          selectedCount >= 2 &&
+          !checkbox.checked
+        ) {
+          checkbox.disabled = true;
+        } else {
+          checkbox.disabled = false;
+        }
+
+      }
+    );
+
+
+    if (selectedCount === 2) {
+      packError.textContent =
+        "Ya elegiste tus dos jabones.";
+    } else {
+      packError.textContent = "";
     }
 
-    if (removeIndex !== undefined) {
-      cart.splice(Number(removeIndex), 1);
-      renderCart();
-    }
-  });
+  }
 
-  checkoutButton.addEventListener("click", () => {
-    if (cart.length === 0) {
+
+  packCheckboxes.forEach(
+    (checkbox) => {
+
+      checkbox.addEventListener(
+        "change",
+        updatePackSelection
+      );
+
+    }
+  );
+
+
+  /* Agregar paquete al carrito */
+
+  addPackButton.addEventListener(
+    "click",
+    () => {
+
+      const selectedSoaps =
+        getSelectedPackSoaps();
+
+
+      if (selectedSoaps.length !== 2) {
+
+        packError.textContent =
+          "Debes escoger exactamente dos jabones.";
+
+        return;
+      }
+
+
+      const packDescription =
+        `Incluye: ${selectedSoaps.join(" y ")}`;
+
+
+      addToCart(
+        "Paquete de 2 jabones",
+        120,
+        packDescription
+      );
+
+
+      resetPackSelector();
+
+    }
+  );
+
+
+  /* Cancelar selección */
+
+  cancelPackButton.addEventListener(
+    "click",
+    resetPackSelector
+  );
+
+
+  function resetPackSelector() {
+
+    packCheckboxes.forEach(
+      (checkbox) => {
+
+        checkbox.checked = false;
+
+        checkbox.disabled = false;
+
+        checkbox
+          .closest(".pack-option")
+          .classList.remove("selected");
+
+      }
+    );
+
+
+    packCounter.textContent =
+      "0 de 2 seleccionados";
+
+    packError.textContent = "";
+
+    addPackButton.disabled = true;
+
+    packSelector.classList.remove(
+      "is-open"
+    );
+
+    openPackSelector.setAttribute(
+      "aria-expanded",
+      "false"
+    );
+
+    openPackSelector.textContent =
+      "Elegir jabones";
+  }
+
+
+  /* Finalizar compra */
+
+  checkoutButton.addEventListener(
+    "click",
+    () => {
+
+      if (cart.length === 0) {
+
+        Swal.fire({
+          title: "Tu carrito está vacío",
+          text:
+            "Agrega al menos un producto para finalizar la compra.",
+          icon: "info",
+          confirmButtonText: "Entendido"
+        });
+
+        return;
+      }
+
+
+      const itemCount = cart.reduce(
+        (total, item) =>
+          total + item.quantity,
+        0
+      );
+
+
+      const total = cart.reduce(
+        (sum, item) =>
+          sum +
+          item.price * item.quantity,
+        0
+      );
+
+
       Swal.fire({
-        title: "Tu carrito está vacío",
-        text: "Agrega al menos un jabón para finalizar la compra.",
-        icon: "info",
-        confirmButtonText: "Entendido"
+        title: "Compra finalizada",
+        html: `
+          <p>
+            Tu compra de
+            <strong>${itemCount}</strong>
+            artículos fue realizada correctamente.
+          </p>
+
+          <p>
+            Total:
+            <strong>
+              ${formatCurrency(total)}
+            </strong>
+          </p>
+        `,
+        icon: "success",
+        confirmButtonText: "Aceptar"
       });
 
-      return;
-    }
 
-    const itemCount = cart.reduce(
-      (total, item) => total + item.quantity,
-      0
-    );
+      cart.length = 0;
 
-    const total = cart.reduce(
-      (sum, item) => sum + item.price * item.quantity,
-      0
-    );
+      renderCart();
 
-    Swal.fire({
-      title: "Compra finalizada",
-      html: `
-        <p>
-          Tu compra de <strong>${itemCount}</strong>
-          artículos fue realizada correctamente.
-        </p>
-
-        <p>
-          Total:
-          <strong>${formatCurrency(total)}</strong>
-        </p>
-      `,
-      icon: "success",
-      confirmButtonText: "Aceptar"
-    });
-
-    cart.length = 0;
-
-    cartStatus.textContent =
-      "Compra completada. Gracias por elegir PAPOIS BUBBLE.";
-
-    renderCart();
-    closeCart();
-  });
-
-  document.addEventListener("keydown", event => {
-    if (
-      event.key === "Escape" &&
-      cartModal.classList.contains("is-open")
-    ) {
       closeCart();
+
     }
-  });
+  );
+
+
+  /* Cerrar con la tecla Escape */
+
+  document.addEventListener(
+    "keydown",
+    (event) => {
+
+      if (
+        event.key === "Escape" &&
+        cartModal.classList.contains(
+          "is-open"
+        )
+      ) {
+        closeCart();
+      }
+
+    }
+  );
+
 
   renderCart();
+  updatePackSelection();
 </script>
 
 </body>
