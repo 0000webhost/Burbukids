@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PAPOIS BUBBLE | Adivina el animal</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .guess-page {
+      min-height: 75vh;
+      padding: 60px 20px;
+      background-color: #fff8ec;
+      text-align: center;
+    }
+
+    .guess-page h1 {
+      color: #f68b1f;
+      font-size: 42px;
+    }
+
+    .guess-card {
+      max-width: 650px;
+      margin: 30px auto;
+      padding: 35px;
+      border-radius: 28px;
+      background: white;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.1);
+    }
+
+    .clue-number {
+      display: inline-block;
+      padding: 7px 15px;
+      border-radius: 25px;
+      background-color: #fff0dc;
+      color: #d76e00;
+      font-weight: bold;
+    }
+
+    .clue-text {
+      min-height: 90px;
+      margin: 25px 0;
+      color: #333;
+      font-size: 22px;
+      line-height: 1.5;
+    }
+
+    .guess-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .guess-option {
+      padding: 13px;
+      border: 2px solid #f68b1f;
+      border-radius: 15px;
+      background-color: white;
+      color: #333;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .guess-option:hover {
+      background-color: #fff0dc;
+    }
+
+    .guess-result {
+      min-height: 30px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    .next-button,
+    .back-button {
+      display: inline-block;
+      margin: 10px 5px 0;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 30px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .next-button {
+      display: none;
+      background-color: #3a8dde;
+    }
+
+    .back-button {
+      background-color: #8cc63f;
+    }
+
+    @media (max-width: 550px) {
+      .guess-options {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">PAPOIS BUBBLE</div>
+
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="productos.html">Productos</a>
+    <a href="aprende.html">Aprende</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
+</header>
+
+<main class="guess-page">
+
+  <h1>Adivina el animal</h1>
+
+  <p>
+    Lee la pista y selecciona la respuesta correcta.
+  </p>
+
+  <section class="guess-card">
+
+    <div class="clue-number" id="clueNumber">
+      Pregunta 1
+    </div>
+
+    <p class="clue-text" id="clueText"></p>
+
+    <div class="guess-options" id="guessOptions"></div>
+
+    <p class="guess-result" id="guessResult"></p>
+
+    <button class="next-button" type="button" id="nextButton">
+      Siguiente pregunta
+    </button>
+
+  </section>
+
+  <a href="aprende.html" class="back-button">
+    Regresar a Aprende
+  </a>
+
+</main>
+
+<footer>
+  <p>© 2026 PAPOIS BUBBLE | Todos los derechos reservados</p>
+</footer>
+
+<script>
+  const questions = [
+    {
+      clue: "Soy un anfibio, comienzo mi vida como renacuajo y puedo dar grandes saltos.",
+      answer: "Rana",
+      options: ["Rana", "Koala", "Abeja", "Zorro"]
+    },
+    {
+      clue: "Puedo dormir hasta 20 horas al día y me alimento de hojas de eucalipto.",
+      answer: "Koala",
+      options: ["Mono", "Koala", "Búho", "Mariposa"]
+    },
+    {
+      clue: "Ayudo a polinizar flores y vivo junto con otras dentro de una colmena.",
+      answer: "Abeja",
+      options: ["Serpiente", "Rana", "Abeja", "Zorro"]
+    },
+    {
+      clue: "Puedo volar durante la noche casi sin hacer ruido y tengo una excelente visión.",
+      answer: "Búho",
+      options: ["Búho", "Mariposa", "Abeja", "Mono"]
+    },
+    {
+      clue: "Comienzo mi vida como una oruga y después paso por una transformación.",
+      answer: "Mariposa",
+      options: ["Zorro", "Rana", "Mariposa", "Koala"]
+    },
+    {
+      clue: "No tengo patas y me desplazo moviendo mi cuerpo sobre el suelo.",
+      answer: "Serpiente",
+      options: ["Serpiente", "Mono", "Rana", "Búho"]
+    },
+    {
+      clue: "Soy muy ágil y algunos de mi especie utilizan la cola para agarrarse de las ramas.",
+      answer: "Mono",
+      options: ["Koala", "Zorro", "Mono", "Abeja"]
+    },
+    {
+      clue: "Tengo muy buen oído, camino de manera silenciosa y poseo una cola grande.",
+      answer: "Zorro",
+      options: ["Búho", "Zorro", "Rana", "Serpiente"]
+    }
+  ];
+
+  const clueNumber = document.getElementById("clueNumber");
+  const clueText = document.getElementById("clueText");
+  const guessOptions = document.getElementById("guessOptions");
+  const guessResult = document.getElementById("guessResult");
+  const nextButton = document.getElementById("nextButton");
+
+  let currentQuestion = 0;
+  let score = 0;
+  let answered = false;
+
+  function showQuestion() {
+    answered = false;
+
+    const question = questions[currentQuestion];
+
+    clueNumber.textContent =
+      `Pregunta ${currentQuestion + 1} de ${questions.length}`;
+
+    clueText.textContent = question.clue;
+    guessResult.textContent = "";
+    nextButton.style.display = "none";
+    guessOptions.innerHTML = "";
+
+    question.options.forEach((option) => {
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.className = "guess-option";
+      button.textContent = option;
+
+      button.addEventListener("click", () => {
+        checkAnswer(option);
+      });
+
+      guessOptions.appendChild(button);
+    });
+  }
+
+  function checkAnswer(selectedOption) {
+    if (answered) {
+      return;
+    }
+
+    answered = true;
+
+    const question = questions[currentQuestion];
+
+    if (selectedOption === question.answer) {
+      score += 1;
+      guessResult.textContent = "¡Correcto! Muy bien.";
+      guessResult.style.color = "#218838";
+    } else {
+      guessResult.textContent =
+        `La respuesta correcta era: ${question.answer}.`;
+
+      guessResult.style.color = "#c62828";
+    }
+
+    const optionButtons =
+      document.querySelectorAll(".guess-option");
+
+    optionButtons.forEach((button) => {
+      button.disabled = true;
+    });
+
+    nextButton.style.display = "inline-block";
+
+    if (currentQuestion === questions.length - 1) {
+      nextButton.textContent = "Ver resultado";
+    }
+  }
+
+  nextButton.addEventListener("click", () => {
+    currentQuestion += 1;
+
+    if (currentQuestion < questions.length) {
+      showQuestion();
+      return;
+    }
+
+    clueNumber.textContent = "Juego terminado";
+    clueText.textContent =
+      `Obtuviste ${score} respuestas correctas de ${questions.length}.`;
+
+    guessOptions.innerHTML = "";
+    guessResult.textContent =
+      score >= 6
+        ? "¡Eres un gran explorador de la naturaleza!"
+        : "Sigue aprendiendo y vuelve a intentarlo.";
+
+    nextButton.textContent = "Volver a jugar";
+
+    nextButton.addEventListener(
+      "click",
+      () => location.reload(),
+      { once: true }
+    );
+  });
+
+  showQuestion();
+</script>
+
+</body>
+</html>
