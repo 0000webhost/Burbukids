@@ -2,61 +2,508 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Burbu Kids | Aprende</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PAPOIS BUBBLE | Aprende</title>
+
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    .learn-hero {
+      padding: 70px 20px;
+      background:
+        radial-gradient(circle at 15% 25%, rgba(255,255,255,0.5) 0 25px, transparent 27px),
+        radial-gradient(circle at 85% 30%, rgba(255,255,255,0.4) 0 40px, transparent 42px),
+        linear-gradient(135deg, #3a8dde, #73b9f2);
+      color: white;
+      text-align: center;
+    }
+
+    .learn-hero h1 {
+      margin: 0 0 15px;
+      font-size: clamp(36px, 6vw, 64px);
+    }
+
+    .learn-hero p {
+      max-width: 720px;
+      margin: 0 auto;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .learn-section {
+      padding: 60px 7%;
+    }
+
+    .section-title {
+      margin-bottom: 10px;
+      color: #3a8dde;
+      text-align: center;
+      font-size: 36px;
+    }
+
+    .section-description {
+      max-width: 720px;
+      margin: 0 auto 35px;
+      color: #555;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .animal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .animal-card {
+      overflow: hidden;
+      border: 1px solid #e7e7e7;
+      border-radius: 22px;
+      background: white;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .animal-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.13);
+    }
+
+    .animal-image {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 190px;
+      padding: 20px;
+    }
+
+    .animal-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .animal-content {
+      padding: 20px;
+    }
+
+    .animal-content h3 {
+      margin: 0 0 5px;
+      color: #333;
+      font-size: 23px;
+    }
+
+    .animal-subtitle {
+      margin: 0 0 12px;
+      color: #3a8dde;
+      font-weight: bold;
+    }
+
+    .animal-content p {
+      margin: 0;
+      color: #555;
+      line-height: 1.55;
+    }
+
+    .rana {
+      background: linear-gradient(135deg, #8d4cc9, #d85cb2);
+    }
+
+    .zorro {
+      background: linear-gradient(135deg, #f68b1f, #ffd166);
+    }
+
+    .koala {
+      background: linear-gradient(135deg, #3a8dde, #86c5f4);
+    }
+
+    .buho {
+      background: linear-gradient(135deg, #ac2334, #e14d5f);
+    }
+
+    .mono {
+      background: linear-gradient(135deg, #b86218, #e89a3d);
+    }
+
+    .mariposa {
+      background: linear-gradient(135deg, #d85cb2, #ff90d0);
+    }
+
+    .serpiente {
+      background: linear-gradient(135deg, #087b29, #48b96c);
+    }
+
+    .abeja {
+      background: linear-gradient(135deg, #f68b1f, #ffd75e);
+    }
+
+    .games-section {
+      padding: 65px 7%;
+      background-color: #f3f9ff;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 25px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .game-card {
+      padding: 32px 25px;
+      border-radius: 24px;
+      background: white;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: transform 0.25s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-7px);
+    }
+
+    .game-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 85px;
+      height: 85px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background-color: #eaf4ff;
+      font-size: 42px;
+    }
+
+    .game-card h3 {
+      margin: 0 0 10px;
+      color: #3a8dde;
+      font-size: 24px;
+    }
+
+    .game-card p {
+      min-height: 72px;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .game-button {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 12px 24px;
+      border-radius: 30px;
+      background-color: #3a8dde;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background-color 0.2s ease;
+    }
+
+    .game-button:hover {
+      background-color: #2472b9;
+    }
+
+    .learning-message {
+      margin: 60px 7%;
+      padding: 45px 25px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #8cc63f, #b6dd67);
+      color: white;
+      text-align: center;
+    }
+
+    .learning-message h2 {
+      margin: 0 0 12px;
+      font-size: 32px;
+    }
+
+    .learning-message p {
+      max-width: 700px;
+      margin: auto;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 1000px) {
+      .animal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .games-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .game-card p {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .animal-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .learn-section,
+      .games-section {
+        padding: 45px 20px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">Burbu Kids</div>
+  <div class="logo">PAPOIS BUBBLE</div>
+
   <nav>
     <a href="index.html">Inicio</a>
     <a href="productos.html">Productos</a>
     <a href="nosotros.html">Nosotros</a>
     <a href="mision-vision.html">Misión y Visión</a>
-    <a href="aprende.html">Aprende</a>
+    <a href="aprende.html" class="active">Aprende</a>
     <a href="contacto.html">Contacto</a>
   </nav>
 </header>
 
-<section class="section">
-  <h1>Aprende con Burbu Kids</h1>
-  <p>
-    Cada animalito tiene una historia. Mientras los niños se bañan,
-    también aprenden datos curiosos sobre la naturaleza.
-  </p>
+<main>
 
-  <div class="cards">
+  <section class="learn-hero">
+    <h1>Aprende con PAPOIS BUBBLE</h1>
 
-    <div class="card">
-      <img src="assets/learn-koala.svg" alt="Koala">
-      <h3>Koala</h3>
-      <p>El koala puede dormir hasta 20 horas al día y vive en los árboles.</p>
+    <p>
+      Cada animalito tiene algo especial por enseñarnos.
+      Descubre datos curiosos, conoce la naturaleza y diviértete
+      mientras aprendes.
+    </p>
+  </section>
+
+  <section class="learn-section">
+
+    <h2 class="section-title">Conoce a nuestros animalitos</h2>
+
+    <p class="section-description">
+      Cada jabón incluye una tarjeta coleccionable con información
+      para que la aventura continúe después de la hora del baño.
+    </p>
+
+    <div class="animal-grid">
+
+      <article class="animal-card">
+        <div class="animal-image rana">
+          <img src="assets/learn-rana.png" alt="Ilustración de una rana">
+        </div>
+
+        <div class="animal-content">
+          <h3>Rana</h3>
+          <p class="animal-subtitle">La saltarina del agua</p>
+
+          <p>
+            Las ranas son anfibios. Nacen como renacuajos y después
+            desarrollan patas. Algunas pueden saltar hasta 20 veces
+            el tamaño de su cuerpo.
+          </p>
+        </div>
+      </article>
+
+      <article class="animal-card">
+        <div class="animal-image zorro">
+          <img src="assets/learn-zorro.png" alt="Ilustración de un zorro">
+        </div>
+
+        <div class="animal-content">
+          <h3>Zorro</h3>
+          <p class="animal-subtitle">El maestro del sigilo</p>
+
+          <p>
+            El zorro tiene un oído muy desarrollado. Puede escuchar
+            pequeños movimientos bajo la tierra o la nieve y cambia
+            de pelaje según la estación.
+          </p>
+        </div>
+      </article>
+
+      <article class="animal-card">
+        <div class="animal-image koala">
+          <img src="assets/learn-koala.png" alt="Ilustración de un koala">
+        </div>
+
+        <div class="animal-content">
+          <h3>Koala</h3>
+          <p class="animal-subtitle">El dormilón del bosque</p>
+
+          <p>
+            El koala es un marsupial y puede dormir hasta 20 horas
+            al día. Vive en los árboles y se alimenta principalmente
+            de hojas de eucalipto.
+          </p>
+        </div>
+      </article>
+
+      <article class="animal-card">
+        <div class="animal-image buho">
+          <img src="assets/learn-buho.png" alt="Ilustración de un búho">
+        </div>
+
+        <div class="animal-content">
+          <h3>Búho</h3>
+          <p class="animal-subtitle">El vigilante nocturno</p>
+
+          <p>
+            Los búhos pueden ver muy bien durante la noche.
+            Sus plumas les permiten volar casi sin hacer ruido
+            y pueden girar mucho la cabeza.
+          </p>
+        </div>
+      </article>
+
+      <article class="animal-card">
+        <div class="animal-image mono">
+          <img src="assets/learn-mono.png" alt="Ilustración de un mono">
+        </div>
+
+        <div class="animal-content">
+          <h3>Mono</h3>
+          <p class="animal-subtitle">El acróbata de la selva</p>
+
+          <p>
+            Muchos monos utilizan su cola para mantener el equilibrio
+            y agarrarse de las ramas. Son animales inteligentes,
+            curiosos y muy sociales.
+          </p>
+        </div>
+      </article>
+
+      <article class="animal-card">
+        <div class="animal-image mariposa">
+          <img src="assets/learn-mariposa.png" alt="Ilustración de una mariposa">
+        </div>
+
+        <div class="animal-content">
+          <h3>Mariposa</h3>
+          <p class="animal-subtitle">La reina de la transformación</p>
+
+          <p>
+            Las mariposas comienzan su vida como orugas.
+            Después forman una crisálida y finalmente salen
+            convertidas en mariposas.
+          </p>
+        </div>
+      </article>
+
+      <article class="animal-card">
+        <div class="animal-image serpiente">
+          <img src="assets/learn-serpiente.png" alt="Ilustración de una serpiente">
+        </div>
+
+        <div class="animal-content">
+          <h3>Serpiente</h3>
+          <p class="animal-subtitle">La experta en deslizarse</p>
+
+          <p>
+            Las serpientes no tienen patas. Se mueven deslizando
+            su cuerpo y utilizan su lengua para conocer mejor
+            lo que sucede a su alrededor.
+          </p>
+        </div>
+      </article>
+
+      <article class="animal-card">
+        <div class="animal-image abeja">
+          <img src="assets/learn-abeja.png" alt="Ilustración de una abeja">
+        </div>
+
+        <div class="animal-content">
+          <h3>Abeja</h3>
+          <p class="animal-subtitle">La guardiana de las flores</p>
+
+          <p>
+            Las abejas ayudan a polinizar las plantas.
+            Gracias a ellas pueden crecer muchas frutas, flores
+            y semillas. Viven juntas dentro de colmenas.
+          </p>
+        </div>
+      </article>
+
     </div>
+  </section>
 
-    <div class="card">
-      <img src="assets/learn-zorro.svg" alt="Zorro">
-      <h3>Zorro</h3>
-      <p>El zorro es muy ágil, silencioso y se adapta a diferentes lugares.</p>
+  <section class="games-section">
+
+    <h2 class="section-title">Juega y aprende</h2>
+
+    <p class="section-description">
+      Pon a prueba lo que aprendiste con nuestros juegos infantiles.
+    </p>
+
+    <div class="games-grid">
+
+      <article class="game-card">
+        <div class="game-icon">🧠</div>
+
+        <h3>Memoria animal</h3>
+
+        <p>
+          Encuentra las parejas de nuestros animalitos antes de que
+          se termine el tiempo.
+        </p>
+
+        <a href="juego-memoria.html" class="game-button">
+          Jugar memoria
+        </a>
+      </article>
+
+      <article class="game-card">
+        <div class="game-icon">🔍</div>
+
+        <h3>Adivina el animal</h3>
+
+        <p>
+          Lee las pistas, piensa bien y descubre qué animal se
+          encuentra escondido.
+        </p>
+
+        <a href="juego-adivina.html" class="game-button">
+          Comenzar juego
+        </a>
+      </article>
+
+      <article class="game-card">
+        <div class="game-icon">⭐</div>
+
+        <h3>Quiz PAPOIS</h3>
+
+        <p>
+          Contesta preguntas sobre la naturaleza y comprueba cuánto
+          sabes de cada animal.
+        </p>
+
+        <a href="juego-quiz.html" class="game-button">
+          Iniciar quiz
+        </a>
+      </article>
+
     </div>
+  </section>
 
-    <div class="card">
-      <img src="assets/learn-tortuga.svg" alt="Tortuga">
-      <h3>Tortuga</h3>
-      <p>La tortuga representa paciencia, calma y protección de la naturaleza.</p>
-    </div>
+  <section class="learning-message">
 
-    <div class="card">
-      <img src="assets/learn-leon.svg" alt="León">
-      <h3>León</h3>
-      <p>El león es fuerte, valiente y vive en grupos llamados manadas.</p>
-    </div>
+    <h2>Aprender también puede ser una aventura</h2>
 
-  </div>
-</section>
+    <p>
+      En PAPOIS BUBBLE creemos que la hora del baño puede convertirse
+      en un momento para imaginar, descubrir y compartir en familia.
+    </p>
+
+  </section>
+
+</main>
 
 <footer>
-  <p>© 2026 Burbu Kids | Todos los derechos reservados</p>
+  <p>© 2026 PAPOIS BUBBLE | Todos los derechos reservados</p>
 </footer>
 
 </body>
