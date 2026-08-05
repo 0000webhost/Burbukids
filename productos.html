@@ -2,13 +2,18 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Burbu Kids | Productos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PAPOIS BUBBLE | Productos</title>
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <header>
-  <div class="logo">Burbu Kids</div>
+  <div class="logo">PAPOIS BUBBLE</div>
+
   <nav>
     <a href="index.html">Inicio</a>
     <a href="productos.html">Productos</a>
@@ -16,171 +21,418 @@
     <a href="mision-vision.html">Misión y Visión</a>
     <a href="aprende.html">Aprende</a>
     <a href="contacto.html">Contacto</a>
-    <button class="nav-cart" type="button" id="openCartButton" aria-label="Abrir carrito">
+
+    <button
+      class="nav-cart"
+      type="button"
+      id="openCartButton"
+      aria-label="Abrir carrito"
+    >
       <span class="nav-cart-icon" aria-hidden="true">🛒</span>
       <span class="nav-cart-count" id="cartCount">0</span>
     </button>
   </nav>
 </header>
 
-<section class="section">
-  <h1>Nuestros productos</h1>
-  <p>Jabones infantiles con formas divertidas, aromas suaves y colores llenos de magia.</p>
+<main>
+  <section class="section">
 
-  <div class="cards">
-    <div class="card">
-      <img src="assets/soap-leon.svg" alt="Jabón León">
-      <h3>Jabón León</h3>
-      <p>Aroma: Avellana</p>
-      <p class="precio">$70</p>
-      <button class="btn btn-primary product-add" type="button" data-product="Jabón León" data-price="70">Agregar al carrito</button>
+    <h1>Nuestros jabones</h1>
+
+    <p>
+      Jabones infantiles con forma de animalitos que convierten la hora
+      del baño en una experiencia llena de diversión y aprendizaje.
+    </p>
+
+    <div class="cards">
+
+      <!-- Jabón Rana -->
+      <article class="card">
+        <img
+          src="assets/soap-rana.png"
+          alt="Jabón infantil con forma de rana"
+        >
+
+        <h3>Jabón Rana</h3>
+        <p>La saltarina del agua</p>
+        <p class="precio">$70</p>
+
+        <button
+          class="btn btn-primary product-add"
+          type="button"
+          data-product="Jabón Rana"
+          data-price="70"
+        >
+          Agregar al carrito
+        </button>
+      </article>
+
+      <!-- Jabón Zorro -->
+      <article class="card">
+        <img
+          src="assets/soap-zorro.png"
+          alt="Jabón infantil con forma de zorro"
+        >
+
+        <h3>Jabón Zorro</h3>
+        <p>El maestro del sigilo</p>
+        <p class="precio">$70</p>
+
+        <button
+          class="btn btn-primary product-add"
+          type="button"
+          data-product="Jabón Zorro"
+          data-price="70"
+        >
+          Agregar al carrito
+        </button>
+      </article>
+
+      <!-- Jabón Koala -->
+      <article class="card">
+        <img
+          src="assets/soap-koala.png"
+          alt="Jabón infantil con forma de koala"
+        >
+
+        <h3>Jabón Koala</h3>
+        <p>El dormilón del bosque</p>
+        <p class="precio">$70</p>
+
+        <button
+          class="btn btn-primary product-add"
+          type="button"
+          data-product="Jabón Koala"
+          data-price="70"
+        >
+          Agregar al carrito
+        </button>
+      </article>
+
+      <!-- Jabón Búho -->
+      <article class="card">
+        <img
+          src="assets/soap-buho.png"
+          alt="Jabón infantil con forma de búho"
+        >
+
+        <h3>Jabón Búho</h3>
+        <p>El vigilante nocturno</p>
+        <p class="precio">$70</p>
+
+        <button
+          class="btn btn-primary product-add"
+          type="button"
+          data-product="Jabón Búho"
+          data-price="70"
+        >
+          Agregar al carrito
+        </button>
+      </article>
+
+      <!-- Jabón Mono -->
+      <article class="card">
+        <img
+          src="assets/soap-mono.png"
+          alt="Jabón infantil con forma de mono"
+        >
+
+        <h3>Jabón Mono</h3>
+        <p>El acróbata de la selva</p>
+        <p class="precio">$70</p>
+
+        <button
+          class="btn btn-primary product-add"
+          type="button"
+          data-product="Jabón Mono"
+          data-price="70"
+        >
+          Agregar al carrito
+        </button>
+      </article>
+
+      <!-- Jabón Mariposa -->
+      <article class="card">
+        <img
+          src="assets/soap-mariposa.png"
+          alt="Jabón infantil con forma de mariposa"
+        >
+
+        <h3>Jabón Mariposa</h3>
+        <p>La reina de la transformación</p>
+        <p class="precio">$70</p>
+
+        <button
+          class="btn btn-primary product-add"
+          type="button"
+          data-product="Jabón Mariposa"
+          data-price="70"
+        >
+          Agregar al carrito
+        </button>
+      </article>
+
+      <!-- Jabón Serpiente -->
+      <article class="card">
+        <img
+          src="assets/soap-serpiente.png"
+          alt="Jabón infantil con forma de serpiente"
+        >
+
+        <h3>Jabón Serpiente</h3>
+        <p>La experta en deslizarse</p>
+        <p class="precio">$70</p>
+
+        <button
+          class="btn btn-primary product-add"
+          type="button"
+          data-product="Jabón Serpiente"
+          data-price="70"
+        >
+          Agregar al carrito
+        </button>
+      </article>
+
+      <!-- Jabón Abeja -->
+      <article class="card">
+        <img
+          src="assets/soap-abeja.png"
+          alt="Jabón infantil con forma de abeja"
+        >
+
+        <h3>Jabón Abeja</h3>
+        <p>La guardiana de las flores</p>
+        <p class="precio">$70</p>
+
+        <button
+          class="btn btn-primary product-add"
+          type="button"
+          data-product="Jabón Abeja"
+          data-price="70"
+        >
+          Agregar al carrito
+        </button>
+      </article>
+
     </div>
+  </section>
+</main>
 
-    <div class="card">
-      <img src="assets/soap-tortuga.svg" alt="Jabón Tortuga">
-      <h3>Jabón Tortuga</h3>
-      <p>Aroma: Mezcla suave</p>
-      <p class="precio">$70</p>
-      <button class="btn btn-primary product-add" type="button" data-product="Jabón Tortuga" data-price="70">Agregar al carrito</button>
-    </div>
-
-    <div class="card">
-      <img src="assets/soap-conejo.svg" alt="Jabón Conejo">
-      <h3>Jabón Conejo</h3>
-      <p>Aroma: Avena/Miel</p>
-      <p class="precio">$70</p>
-      <button class="btn btn-primary product-add" type="button" data-product="Jabón Conejo" data-price="70">Agregar al carrito</button>
-    </div>
-
-    <div class="card">
-      <img src="assets/soap-pinguino.svg" alt="Jabón Pingüino">
-      <h3>Jabón Pingüino</h3>
-      <p>Aroma: Almendra</p>
-      <p class="precio">$70</p>
-      <button class="btn btn-primary product-add" type="button" data-product="Jabón Pingüino" data-price="70">Agregar al carrito</button>
-    </div>
-
-    <div class="card">
-      <img src="assets/soap-pack.svg" alt="Paquete Burbu Kids">
-      <h3>Paquete Burbu Kids</h3>
-      <p>Incluye 2 jabones</p>
-      <p class="precio">$125</p>
-      <button class="btn btn-primary product-add" type="button" data-product="Paquete Burbu Kids" data-price="125">Agregar al carrito</button>
-    </div>
-  </div>
-</section>
-
+<!-- Carrito -->
 <div class="cart-modal" id="cartModal" aria-hidden="true">
+
   <div class="cart-backdrop" data-close-cart></div>
-  <div class="cart-dialog" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
-    <button class="purchase-close" type="button" aria-label="Cerrar carrito" data-close-cart>×</button>
+
+  <div
+    class="cart-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cartTitle"
+  >
+
+    <button
+      class="purchase-close"
+      type="button"
+      aria-label="Cerrar carrito"
+      data-close-cart
+    >
+      ×
+    </button>
+
     <div class="purchase-badge">Tu carrito</div>
+
     <h2 id="cartTitle">Carrito de compra</h2>
-    <p class="purchase-copy">Los productos se agregan aquí primero. Finaliza la compra cuando estés listo.</p>
+
+    <p class="purchase-copy">
+      Revisa tus productos y finaliza la compra cuando estés listo.
+    </p>
+
     <div class="cart-items" id="cartItems"></div>
+
     <div class="cart-summary">
       <div>
         <span>Artículos</span>
         <strong id="cartItemsCount">0</strong>
       </div>
+
       <div>
         <span>Total</span>
         <strong id="cartTotal">$0</strong>
       </div>
     </div>
+
     <div class="purchase-actions">
-      <button class="btn btn-secondary" type="button" data-close-cart>Seguir comprando</button>
-      <button class="btn btn-primary" type="button" id="checkoutButton">Finalizar compra</button>
+      <button
+        class="btn btn-secondary"
+        type="button"
+        data-close-cart
+      >
+        Seguir comprando
+      </button>
+
+      <button
+        class="btn btn-primary"
+        type="button"
+        id="checkoutButton"
+      >
+        Finalizar compra
+      </button>
     </div>
-    <div class="purchase-status" id="cartStatus" aria-live="polite"></div>
+
+    <div
+      class="purchase-status"
+      id="cartStatus"
+      aria-live="polite"
+    ></div>
+
   </div>
 </div>
 
+<footer>
+  <p>© 2026 PAPOIS BUBBLE | Todos los derechos reservados</p>
+</footer>
+
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 <script>
-  const cartModal = document.getElementById('cartModal');
-  const cartItemsContainer = document.getElementById('cartItems');
-  const cartCount = document.getElementById('cartCount');
-  const cartItemsCount = document.getElementById('cartItemsCount');
-  const cartTotal = document.getElementById('cartTotal');
-  const cartStatus = document.getElementById('cartStatus');
-  const checkoutButton = document.getElementById('checkoutButton');
-  const openCartButton = document.getElementById('openCartButton');
-  const addButtons = document.querySelectorAll('.product-add');
-  const closeCartButtons = document.querySelectorAll('[data-close-cart]');
+  const cartModal = document.getElementById("cartModal");
+  const cartItemsContainer = document.getElementById("cartItems");
+  const cartCount = document.getElementById("cartCount");
+  const cartItemsCount = document.getElementById("cartItemsCount");
+  const cartTotal = document.getElementById("cartTotal");
+  const cartStatus = document.getElementById("cartStatus");
+  const checkoutButton = document.getElementById("checkoutButton");
+  const openCartButton = document.getElementById("openCartButton");
+
+  const addButtons = document.querySelectorAll(".product-add");
+  const closeCartButtons = document.querySelectorAll("[data-close-cart]");
+
   const cart = [];
 
   function formatCurrency(value) {
-    return '$' + value.toLocaleString('es-MX');
+    return value.toLocaleString("es-MX", {
+      style: "currency",
+      currency: "MXN",
+      minimumFractionDigits: 0
+    });
   }
 
   function openCart() {
-    cartModal.classList.add('is-open');
-    cartModal.setAttribute('aria-hidden', 'false');
+    cartModal.classList.add("is-open");
+    cartModal.setAttribute("aria-hidden", "false");
   }
 
   function closeCart() {
-    cartModal.classList.remove('is-open');
-    cartModal.setAttribute('aria-hidden', 'true');
+    cartModal.classList.remove("is-open");
+    cartModal.setAttribute("aria-hidden", "true");
   }
 
   function renderCart() {
-    const itemCount = cart.reduce((total, item) => total + item.quantity, 0);
-    const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const itemCount = cart.reduce(
+      (total, item) => total + item.quantity,
+      0
+    );
+
+    const total = cart.reduce(
+      (sum, item) => sum + item.price * item.quantity,
+      0
+    );
 
     cartCount.textContent = itemCount;
-    openCartButton.classList.toggle('has-items', itemCount > 0);
     cartItemsCount.textContent = itemCount;
     cartTotal.textContent = formatCurrency(total);
 
-    if (!cart.length) {
-      cartItemsContainer.innerHTML = '<div class="cart-empty">Todavía no agregaste productos.</div>';
+    openCartButton.classList.toggle("has-items", itemCount > 0);
+
+    if (cart.length === 0) {
+      cartItemsContainer.innerHTML = `
+        <div class="cart-empty">
+          Todavía no agregaste productos.
+        </div>
+      `;
       return;
     }
 
     cartItemsContainer.innerHTML = cart.map((item, index) => `
       <div class="cart-item">
+
         <div>
           <strong>${item.name}</strong>
-          <p>${formatCurrency(item.price)} c/u</p>
+          <p>${formatCurrency(item.price)} cada uno</p>
         </div>
+
         <div class="cart-item-controls">
-          <button type="button" class="cart-step" data-decrease="${index}">−</button>
+
+          <button
+            type="button"
+            class="cart-step"
+            data-decrease="${index}"
+            aria-label="Disminuir cantidad"
+          >
+            −
+          </button>
+
           <span>${item.quantity}</span>
-          <button type="button" class="cart-step" data-increase="${index}">+</button>
-          <button type="button" class="cart-remove" data-remove="${index}">Quitar</button>
+
+          <button
+            type="button"
+            class="cart-step"
+            data-increase="${index}"
+            aria-label="Aumentar cantidad"
+          >
+            +
+          </button>
+
+          <button
+            type="button"
+            class="cart-remove"
+            data-remove="${index}"
+          >
+            Quitar
+          </button>
+
         </div>
       </div>
-    `).join('');
+    `).join("");
   }
 
   function addToCart(name, price) {
-    const existingItem = cart.find((item) => item.name === name);
+    const existingItem = cart.find(
+      item => item.name === name
+    );
 
     if (existingItem) {
       existingItem.quantity += 1;
     } else {
-      cart.push({ name, price, quantity: 1 });
+      cart.push({
+        name: name,
+        price: price,
+        quantity: 1
+      });
     }
 
     cartStatus.textContent = `${name} agregado al carrito.`;
+
     renderCart();
     openCart();
   }
 
-  addButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      addToCart(button.dataset.product, Number(button.dataset.price));
+  addButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const productName = button.dataset.product;
+      const productPrice = Number(button.dataset.price);
+
+      addToCart(productName, productPrice);
     });
   });
 
-  openCartButton.addEventListener('click', openCart);
+  openCartButton.addEventListener("click", openCart);
 
-  closeCartButtons.forEach((button) => {
-    button.addEventListener('click', closeCart);
+  closeCartButtons.forEach(button => {
+    button.addEventListener("click", closeCart);
   });
 
-  cartItemsContainer.addEventListener('click', (event) => {
+  cartItemsContainer.addEventListener("click", event => {
     const increaseIndex = event.target.dataset.increase;
     const decreaseIndex = event.target.dataset.decrease;
     const removeIndex = event.target.dataset.remove;
@@ -191,11 +443,15 @@
     }
 
     if (decreaseIndex !== undefined) {
-      const item = cart[Number(decreaseIndex)];
+      const index = Number(decreaseIndex);
+      const item = cart[index];
+
       item.quantity -= 1;
+
       if (item.quantity <= 0) {
-        cart.splice(Number(decreaseIndex), 1);
+        cart.splice(index, 1);
       }
+
       renderCart();
     }
 
@@ -205,48 +461,65 @@
     }
   });
 
-  checkoutButton.addEventListener('click', () => {
-    if (!cart.length) {
+  checkoutButton.addEventListener("click", () => {
+    if (cart.length === 0) {
       Swal.fire({
-        title: 'Tu carrito está vacío',
-        text: 'Agrega al menos un producto para finalizar la compra.',
-        icon: 'info',
-        confirmButtonText: 'Entendido'
+        title: "Tu carrito está vacío",
+        text: "Agrega al menos un jabón para finalizar la compra.",
+        icon: "info",
+        confirmButtonText: "Entendido"
       });
+
       return;
     }
 
-    const itemCount = cart.reduce((total, item) => total + item.quantity, 0);
-    const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const itemCount = cart.reduce(
+      (total, item) => total + item.quantity,
+      0
+    );
+
+    const total = cart.reduce(
+      (sum, item) => sum + item.price * item.quantity,
+      0
+    );
 
     Swal.fire({
-      title: 'Compra finalizada',
+      title: "Compra finalizada",
       html: `
-        <p>Tu compra de <strong>${itemCount}</strong> artículos fue simulada correctamente.</p>
-        <p>Total: <strong>${formatCurrency(total)}</strong></p>
+        <p>
+          Tu compra de <strong>${itemCount}</strong>
+          artículos fue realizada correctamente.
+        </p>
+
+        <p>
+          Total:
+          <strong>${formatCurrency(total)}</strong>
+        </p>
       `,
-      icon: 'success',
-      confirmButtonText: 'Aceptar'
+      icon: "success",
+      confirmButtonText: "Aceptar"
     });
 
     cart.length = 0;
-    cartStatus.textContent = 'Compra completada. Gracias por elegir Burbu Kids.';
+
+    cartStatus.textContent =
+      "Compra completada. Gracias por elegir PAPOIS BUBBLE.";
+
     renderCart();
     closeCart();
   });
 
-  cartModal.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
+  document.addEventListener("keydown", event => {
+    if (
+      event.key === "Escape" &&
+      cartModal.classList.contains("is-open")
+    ) {
       closeCart();
     }
   });
 
   renderCart();
 </script>
-
-<footer>
-  <p>© 2026 Burbu Kids | Todos los derechos reservados</p>
-</footer>
 
 </body>
 </html>
