@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PAPOIS BUBBLE | Juego de memoria</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .game-page {
+      min-height: 75vh;
+      padding: 55px 20px;
+      background-color: #f3f9ff;
+      text-align: center;
+    }
+
+    .game-page h1 {
+      margin-bottom: 8px;
+      color: #3a8dde;
+      font-size: 40px;
+    }
+
+    .game-description {
+      max-width: 650px;
+      margin: 0 auto 25px;
+      color: #555;
+    }
+
+    .game-information {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .information-box {
+      padding: 10px 18px;
+      border-radius: 30px;
+      background: white;
+      color: #333;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      font-weight: bold;
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 120px);
+      justify-content: center;
+      gap: 15px;
+      margin: 30px auto;
+    }
+
+    .memory-card {
+      width: 120px;
+      height: 135px;
+      border: none;
+      border-radius: 18px;
+      background-color: #3a8dde;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      perspective: 1000px;
+    }
+
+    .memory-card.is-open,
+    .memory-card.is-matched {
+      background-color: white;
+      color: #333;
+      border: 3px solid #8cc63f;
+    }
+
+    .memory-card img {
+      display: none;
+      width: 75px;
+      height: 75px;
+      margin: auto;
+      object-fit: contain;
+    }
+
+    .memory-card span {
+      display: none;
+      margin-top: 5px;
+    }
+
+    .memory-card.is-open img,
+    .memory-card.is-open span,
+    .memory-card.is-matched img,
+    .memory-card.is-matched span {
+      display: block;
+    }
+
+    .memory-card.is-open .question,
+    .memory-card.is-matched .question {
+      display: none;
+    }
+
+    .question {
+      display: block;
+      font-size: 40px;
+    }
+
+    .restart-button,
+    .back-button {
+      display: inline-block;
+      margin: 8px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .restart-button {
+      background-color: #3a8dde;
+      color: white;
+    }
+
+    .back-button {
+      background-color: #8cc63f;
+      color: white;
+    }
+
+    .game-message {
+      min-height: 28px;
+      margin-top: 15px;
+      color: #8d4cc9;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    @media (max-width: 620px) {
+      .memory-grid {
+        grid-template-columns: repeat(4, 72px);
+        gap: 8px;
+      }
+
+      .memory-card {
+        width: 72px;
+        height: 90px;
+      }
+
+      .memory-card img {
+        width: 48px;
+        height: 48px;
+      }
+
+      .memory-card span {
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">PAPOIS BUBBLE</div>
+
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="productos.html">Productos</a>
+    <a href="aprende.html">Aprende</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
+</header>
+
+<main class="game-page">
+
+  <h1>Memoria animal</h1>
+
+  <p class="game-description">
+    Encuentra las parejas de los ocho animalitos de PAPOIS BUBBLE.
+  </p>
+
+  <div class="game-information">
+    <div class="information-box">
+      Movimientos: <span id="moves">0</span>
+    </div>
+
+    <div class="information-box">
+      Parejas: <span id="matches">0</span> de 8
+    </div>
+  </div>
+
+  <div class="memory-grid" id="memoryGrid"></div>
+
+  <p class="game-message" id="gameMessage"></p>
+
+  <button class="restart-button" type="button" id="restartButton">
+    Reiniciar juego
+  </button>
+
+  <a href="aprende.html" class="back-button">
+    Regresar a Aprende
+  </a>
+
+</main>
+
+<footer>
+  <p>© 2026 PAPOIS BUBBLE | Todos los derechos reservados</p>
+</footer>
+
+<script>
+  const animals = [
+    {
+      name: "Rana",
+      image: "assets/learn-rana.png"
+    },
+    {
+      name: "Zorro",
+      image: "assets/learn-zorro.png"
+    },
+    {
+      name: "Koala",
+      image: "assets/learn-koala.png"
+    },
+    {
+      name: "Búho",
+      image: "assets/learn-buho.png"
+    },
+    {
+      name: "Mono",
+      image: "assets/learn-mono.png"
+    },
+    {
+      name: "Mariposa",
+      image: "assets/learn-mariposa.png"
+    },
+    {
+      name: "Serpiente",
+      image: "assets/learn-serpiente.png"
+    },
+    {
+      name: "Abeja",
+      image: "assets/learn-abeja.png"
+    }
+  ];
+
+  const memoryGrid = document.getElementById("memoryGrid");
+  const movesElement = document.getElementById("moves");
+  const matchesElement = document.getElementById("matches");
+  const gameMessage = document.getElementById("gameMessage");
+  const restartButton = document.getElementById("restartButton");
+
+  let firstCard = null;
+  let secondCard = null;
+  let lockBoard = false;
+  let moves = 0;
+  let matches = 0;
+
+  function shuffleCards(cards) {
+    return cards.sort(() => Math.random() - 0.5);
+  }
+
+  function createGame() {
+    firstCard = null;
+    secondCard = null;
+    lockBoard = false;
+    moves = 0;
+    matches = 0;
+
+    movesElement.textContent = "0";
+    matchesElement.textContent = "0";
+    gameMessage.textContent = "";
+
+    const duplicatedAnimals = [...animals, ...animals];
+    const shuffledAnimals = shuffleCards(duplicatedAnimals);
+
+    memoryGrid.innerHTML = "";
+
+    shuffledAnimals.forEach((animal, index) => {
+      const button = document.createElement("button");
+
+      button.className = "memory-card";
+      button.type = "button";
+      button.dataset.animal = animal.name;
+      button.dataset.index = index;
+
+      button.innerHTML = `
+        <span class="question">?</span>
+        <img src="${animal.image}" alt="${animal.name}">
+        <span>${animal.name}</span>
+      `;
+
+      button.addEventListener("click", flipCard);
+
+      memoryGrid.appendChild(button);
+    });
+  }
+
+  function flipCard(event) {
+    const selectedCard = event.currentTarget;
+
+    if (
+      lockBoard ||
+      selectedCard === firstCard ||
+      selectedCard.classList.contains("is-matched")
+    ) {
+      return;
+    }
+
+    selectedCard.classList.add("is-open");
+
+    if (!firstCard) {
+      firstCard = selectedCard;
+      return;
+    }
+
+    secondCard = selectedCard;
+    moves += 1;
+    movesElement.textContent = moves;
+
+    checkForMatch();
+  }
+
+  function checkForMatch() {
+    const isMatch =
+      firstCard.dataset.animal === secondCard.dataset.animal;
+
+    if (isMatch) {
+      firstCard.classList.add("is-matched");
+      secondCard.classList.add("is-matched");
+
+      firstCard.classList.remove("is-open");
+      secondCard.classList.remove("is-open");
+
+      matches += 1;
+      matchesElement.textContent = matches;
+
+      resetSelection();
+
+      if (matches === animals.length) {
+        gameMessage.textContent =
+          `¡Muy bien! Encontraste todas las parejas en ${moves} movimientos.`;
+      }
+
+      return;
+    }
+
+    lockBoard = true;
+
+    setTimeout(() => {
+      firstCard.classList.remove("is-open");
+      secondCard.classList.remove("is-open");
+
+      resetSelection();
+    }, 850);
+  }
+
+  function resetSelection() {
+    firstCard = null;
+    secondCard = null;
+    lockBoard = false;
+  }
+
+  restartButton.addEventListener("click", createGame);
+
+  createGame();
+</script>
+
+</body>
+</html>
